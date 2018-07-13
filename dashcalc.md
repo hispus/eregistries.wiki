@@ -1,0 +1,70 @@
+## About dashcalc
+dashcalc.py is a Python script that can be run externally to an eRegistries DHIS2 system to analyze data and write the results of this analysis back into the system as data values. This is done so the analyzed data can be used in dashboards and data validation rules (which can send alerts to users).
+
+dashcalc can be run on the same system as the DHIS2 instance, or can be run on any other server, as long as that server has access to the DHIS2 instance either locally or though the Internet.
+
+## DHIS2 user account
+To perform its job, dashcalc requires a DHIS2 account through which it can access the system. A simple way to configure this is to first create a user role (such as _dashcalc_) containing the single authority _Add/Update Data Value_. Note that with just this single authority, a user may read and write data in DHIS2, but cannot log in and see any of the DHIS2 user interface. Then create a user account to be used by the dashcalc script and assign it:
+
+**field** | **value**
+---- | ----
+Username | any valid username
+Password | randomly-generated is recommended
+Roles | the single role you just created
+Data capture and maintenance organisation units | the root organisation unit
+Data output and analytic organisation units | the root organisation unit
+
+## Server user account
+dashcalc needs to run as some user on the server where it is located. On a development server, this may for convenience be the same account from which DHIS2 is run. On a production server, you may want to set up a more restrictive user account. The user account needs to have access through the network to the server where DHIS2 is running, and needs to be able to write log files to the directory _/usr/local/var/log/_. No other privileges are needed.
+
+## Installation
+The latest version of the dashcalc.py script can be downloaded from [here](https://raw.githubusercontent.com/hispus/eregistries/master/dashcalc.py). It can be placed anywhere you would like to run it from, for example, _/usr/local/dashcalc/dashcalc.py_.
+
+dashcalc make use of the following packages, that can be installed with the Python package manager pip:
+
+```bash
+pip install requests
+pip install python-dateutil
+pip install numpy
+```
+
+## Configuration
+When dashcalc runs, it needs the following configuration:
+
+**field** | **value**
+---- | ----
+baseurl | The base URL of the DHIS2 system to acccess
+username | The DHIS2 username for dashcalc
+password | The DHIS2 password for dashcalc
+orgUnitLevel | The organisation unit level used for comparison of lower-level data. For example, if facilities are to be compared with other facilities in their district, and the DHIS2 organisation unit level for district is 4, then this value should be 4.
+
+These files are read by dashcalc from a JSON configuration file in the following form:
+
+```json
+{
+  "dhis": {
+    "baseurl": "http://localhost:8080",
+    "username": "admin",
+    "password": "district",
+    "orgUnitLevel": 4
+  }
+}
+```
+When you run dashcalc, you can give it the location of the configuration file on the command line. If you do not, dashcalc will look for the configuration file _/var/local/etc/dashcalc.conf_.
+
+Since the configuration file contains the username and password of the account used by the script to access DHIS2, it's suggested to make the file readable only by the server user account and none other. For example:
+
+```bash
+sudo chown dhis /usr/local/etc/dashcalc.conf
+sudo chmod 600 /usr/local/etc/dashcalc.conf
+```
+
+## Cron job
+Finally, you need to set up a cron job to run dashcalc. It really only needs to be run once on the first day of each month, assuming that no event data in DHIS2 for the previous month will change. However for simplicity it does not hurt to run the job daily. That way if any previous month data is corrected for any reason, the correction will be reflected in the dashboards. Also, if the job is prevented from running successfully for any reason on the first day of the month, the data will be produced on the first day of the month that the script runs successfully.
+
+For example, to run the script every night at 2am, you could make the following crontab entry:
+
+```cron
+0 2 * * * /usr/local/dashcalc/dashcalc.py
+```
+As of this writing, the script takes about two minutes to run on a development server. It always analyzes data for the three-month period preceding the month in which it is run, and updates the dashboard data for the month preceding the month in which it is run.
