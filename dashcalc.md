@@ -68,3 +68,15 @@ For example, to run the script every night at 2am, you could make the following 
 0 2 * * * /usr/local/dashcalc/dashcalc.py
 ```
 As of this writing, the script takes about two minutes to run on a development server. It always analyzes data for the three-month period preceding the month in which it is run, and updates the dashboard data for the month preceding the month in which it is run.
+
+## Logging
+
+dashcalc creates one log file each month at /usr/local/var/log/dashcalc-yyyy-mm.log (if it has write access to this directory). During the month, it appends one line to this file for each run. The line gives the run ending date and time, the URL of the DHIS 2 system accessed, the time it took to execute the script in hours:minutes:seconds, and the count of data values imported, updated, ignored, and deleted. For example:
+
+```
+2018-07-10 12:28:19.854 https://test.dhis2.org/dhis 0:02:11 {'imported': 0, 'updated': 10068, 'ignored': 0, 'deleted': 0}
+```
+
+If all the previous month's values are there on the first of the next month and don't change, then you should see all the values 'imported' on the first run of the month, and on subsequent runs you should see the same number 'updated', like in the example above.
+
+If dashcalc is successful, it prints nothing to its console. If something is printed, this means an unexpected error.
