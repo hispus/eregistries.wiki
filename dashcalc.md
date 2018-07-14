@@ -50,7 +50,7 @@ These fields are read by dashcalc from a JSON configuration file of the followin
   }
 }
 ```
-When you run dashcalc, you can give it the location of the configuration file on the command line. If you do not, dashcalc will look for the configuration file _/var/local/etc/dashcalc.conf_.
+When you run dashcalc, you can give it the name of the configuration file (including the path if needed) as a command line argument. If you do not, dashcalc will look for the configuration file _/var/local/etc/dashcalc.conf_.
 
 Since the configuration file contains the username and password of the account used by the script to access DHIS2, it's suggested to make the file readable only by the server user account and none other. For example:
 
