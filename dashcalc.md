@@ -38,7 +38,7 @@ username | The DHIS2 username for dashcalc
 password | The DHIS2 password for dashcalc
 orgUnitLevel | The organisation unit level used for comparison of lower-level data. For example, if facilities are to be compared with other facilities in their district, and the DHIS2 organisation unit level for district is 4, then this value should be 4.
 
-These files are read by dashcalc from a JSON configuration file in the following form:
+These fields are read by dashcalc from a JSON configuration file of the following form:
 
 ```json
 {
