@@ -1,4 +1,4 @@
-Welcome to the eregistries wiki!
+Welcome to the eRegistries Wiki!
 ================================
 
 **Topic** | **Contents**
