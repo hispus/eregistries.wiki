@@ -1,5 +1,5 @@
 ## About dashcalc
-dashcalc.py is a Python script that can be run externally to an eRegistries DHIS2 system to analyze data and write the results of this analysis back into the system as data values. This is done so the analyzed data can be used in dashboards and data validation rules (which can send alerts to users).
+dashcalc.py is a Python script that connects to an eRegistries DHIS2 system to analyze data and write the results of this analysis back into the system as data values. This is done so the analyzed data can be used in dashboards and data validation rules (which can send alerts to users).
 
 dashcalc can be run on the same system as the DHIS2 instance, or can be run on any other server, as long as that server has access to the DHIS2 instance either locally or though the Internet.
 
