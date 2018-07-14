@@ -22,7 +22,7 @@ dashcalc needs to run as some user on the server where it is located. On a devel
 ## Installation
 The latest version of the dashcalc.py script can be downloaded from [here](https://raw.githubusercontent.com/hispus/eregistries/master/dashcalc.py). It can be placed anywhere you would like to run it from, for example, _/usr/local/dashcalc/dashcalc.py_.
 
-dashcalc make use of the following packages, that can be installed with the Python package manager pip:
+dashcalc makes use of the following packages that can be installed with the Python package manager pip:
 
 ```bash
 pip install requests
