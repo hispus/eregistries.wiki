@@ -78,6 +78,7 @@ dashcalc creates one log file each month at /usr/local/var/log/dashcalc-yyyy-mm.
 ```
 2018-07-10 12:28:19.854 https://test.dhis2.org/dhis 0:02:11 {'imported': 0, 'updated': 10068, 'ignored': 0, 'deleted': 0}
 ```
+Because so little is logged, there should not be any need to delete old logs because of disk space.
 
 If all the previous month's event data are there on the first of the next month and don't change, then you should see all the values 'imported' on the first run of the month, and on subsequent runs you should see the same number 'updated', as in the example above.
 
