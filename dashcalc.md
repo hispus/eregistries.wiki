@@ -1,5 +1,7 @@
 ## About dashcalc
-dashcalc.py is a Python script that connects to an eRegistries DHIS2 system to analyze data and write the results of this analysis back into the system as data values. This is done so the analyzed data can be used in dashboards and data validation rules (which can send alerts to users).
+dashcalc.py is a Python script that connects to an eRegistries DHIS2 system to analyze tracker data and write the district-level results of this analysis back into the system as aggregate data values at the clinic level. This is done so the analyzed data can be used in dashboards and data validation rules (which can send alerts to users).
+
+dashcalc was designed for use with the [eRegistries app](https://github.com/HRHR-project/e-registry-app), but could be deployed for any other DHIS2 system using tracker capture.
 
 dashcalc can run on the same system as the DHIS2 instance, or can run on any other server, as long as that server has network access to the DHIS2 instance, either locally or though the Internet.
 
