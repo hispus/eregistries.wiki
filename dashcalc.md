@@ -1,7 +1,7 @@
 ## About dashcalc
 dashcalc.py is a Python script that connects to an eRegistries DHIS2 system to analyze data and write the results of this analysis back into the system as data values. This is done so the analyzed data can be used in dashboards and data validation rules (which can send alerts to users).
 
-dashcalc can be run on the same system as the DHIS2 instance, or can be run on any other server, as long as that server has access to the DHIS2 instance either locally or though the Internet.
+dashcalc can run on the same system as the DHIS2 instance, or can run on any other server, as long as that server has network access to the DHIS2 instance, either locally or though the Internet.
 
 ## DHIS2 user account
 To perform its job, dashcalc requires a DHIS2 account through which it can access the system. A simple way to configure this is to first create a user role (such as _dashcalc_) containing the single authority _Add/Update Data Value_. Note that with just this single authority, a user may read and write data in DHIS2, but cannot log in and see any of the DHIS2 user interface. Then create a user account to be used by the dashcalc script and assign it:
