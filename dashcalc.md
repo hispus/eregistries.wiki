@@ -77,6 +77,6 @@ dashcalc creates one log file each month at /usr/local/var/log/dashcalc-yyyy-mm.
 2018-07-10 12:28:19.854 https://test.dhis2.org/dhis 0:02:11 {'imported': 0, 'updated': 10068, 'ignored': 0, 'deleted': 0}
 ```
 
-If all the previous month's values are there on the first of the next month and don't change, then you should see all the values 'imported' on the first run of the month, and on subsequent runs you should see the same number 'updated', like in the example above.
+If all the previous month's event data are there on the first of the next month and don't change, then you should see all the values 'imported' on the first run of the month, and on subsequent runs you should see the same number 'updated', as in the example above.
 
-If dashcalc is successful, it prints nothing to its console. If something is printed, this means an unexpected error.
+If dashcalc is successful, it prints nothing to the console. If something is printed, this means an unexpected error.
