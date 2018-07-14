@@ -9,7 +9,7 @@ To perform its job, dashcalc requires a DHIS2 account through which it can acces
 **field** | **value**
 ---- | ----
 Username | any valid username
-Password | randomly-generated is recommended
+Password | a randomly-generated password is recommended
 Roles | the single role you just created
 Data capture and maintenance organisation units | the root organisation unit
 Data output and analytic organisation units | the root organisation unit
