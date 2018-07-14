@@ -82,6 +82,6 @@ dashcalc creates one log file each month at /usr/local/var/log/dashcalc-yyyy-mm.
 ```
 Because so little is logged, there should not be any need to delete old logs to save disk space.
 
-If all the previous month's event data are there on the first of the next month and don't change, then you should see all the values 'imported' on the first run of the month, and on subsequent runs you should see the same number 'updated', as in the example above.
+If all the previous month's event data are there on the first of the next month and don't change, then you should see all the values 'imported' on the first run of the month, and on subsequent runs in in the same month you should see that number 'updated', as in the example above.
 
 If dashcalc is successful, it prints nothing to the console. If something is printed, this means an unexpected error.
