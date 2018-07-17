@@ -22,7 +22,7 @@ Data output and analytic organisation units | the root organisation unit
 dashcalc needs to run as some user on the server where it is located. On a development server, this may for convenience be the same account from which DHIS2 is run. On a production server, you may want to set up a more restrictive user account. The user account needs to have access through the network to the server where DHIS2 is running, and needs to be able to write log files to the directory _/usr/local/var/log/_. No other privileges are needed.
 
 ## Installation
-The latest version of the dashcalc.py script can be found [here](https://github.com/hispus/eregistries/blob/master/dashcalc.py). It can be placed anywhere you would like to run it from, for example, _/usr/local/dashcalc/dashcalc.py_.
+The latest version of the dashcalc.py script can be downloaded from [here](https://raw.githubusercontent.com/hispus/eregistries/master/dashcalc.py). It can be placed anywhere you would like to run it from, for example, _/usr/local/dashcalc/dashcalc.py_.
 
 dashcalc makes use of the following packages that can be installed with the Python 3 package manager pip3:
 
