@@ -1,5 +1,5 @@
 ## About dashcalc
-dashcalc.py is a Python script that connects to an eRegistries DHIS2 system to analyze tracker data and write the district-level results of this analysis back into the system as aggregate data values at the clinic level. This is done so the analyzed data can be used in dashboards and data validation rules (which can send alerts to users).
+dashcalc.py is a Python 3 script that connects to an eRegistries DHIS2 system to analyze tracker data and write the district-level results of this analysis back into the system as aggregate data values at the clinic level. This is done so the analyzed data can be used in dashboards and data validation rules (which can send alerts to users).
 
 dashcalc was designed for use with the [eRegistries app](https://github.com/HRHR-project/e-registry-app), but could be deployed for any other DHIS2 system using tracker capture.
 
@@ -24,12 +24,12 @@ dashcalc needs to run as some user on the server where it is located. On a devel
 ## Installation
 The latest version of the dashcalc.py script can be found [here](https://github.com/hispus/eregistries/blob/master/dashcalc.py). It can be placed anywhere you would like to run it from, for example, _/usr/local/dashcalc/dashcalc.py_.
 
-dashcalc makes use of the following packages that can be installed with the Python package manager pip:
+dashcalc makes use of the following packages that can be installed with the Python 3 package manager pip3:
 
 ```bash
-pip install requests
-pip install python-dateutil
-pip install numpy
+pip3 install requests
+pip3 install python-dateutil
+pip3 install numpy
 ```
 
 ## Configuration
