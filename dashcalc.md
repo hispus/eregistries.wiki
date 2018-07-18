@@ -75,10 +75,10 @@ As of this writing, the script takes about two minutes to run on a development s
 
 ## Logging
 
-dashcalc creates one log file each month at /usr/local/var/log/dashcalc/dashcalc-yyyy-mm.log (if it has write access to this directory). During the month, it appends one line to this file for each run. The line gives the run ending date and time, the URL of the DHIS 2 system accessed, the time it took to execute the script in hours:minutes:seconds, and the count of data values imported, updated, ignored, and deleted. For example:
+dashcalc creates one log file each month at /usr/local/var/log/dashcalc/dashcalc-yyyy-mm.log (if it has write access to this directory). During the month, it appends one line to this file for each run. The line gives the run ending date and time, the URL of the DHIS 2 system accessed, the time it took to execute the script in hours:minutes:seconds, and the count of data values imported, updated, and ignored. (If successful, the ignored count should be 0.) For example:
 
 ```
-2018-07-10 12:28:19.854 https://test.dhis2.org/dhis 0:02:11 {'imported': 0, 'updated': 10068, 'ignored': 0, 'deleted': 0}
+2018-07-10 12:28:19.854 https://test.dhis2.org/dhis 0:02:11 imported: 0, updated: 10068, ignored: 0
 ```
 Because so little is logged, there should not be any need to delete old logs to save disk space.
 
