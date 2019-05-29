@@ -41,7 +41,7 @@ baseurl | The base URL of the DHIS2 system to acccess
 username | The DHIS2 username for dashcalc
 password | The DHIS2 password for dashcalc
 orgUnitLevel | The organisation unit level used for comparison of lower-level data. For example, if facilities are to be compared with other facilities in their district, and the DHIS2 organisation unit level for district is 4, then this value should be 4.
-peerLevel | (optional) The organisation unit level for the peers to compare with each other. For example, if facilities to . be compared with each other are at level 6, then this value should be 6. If a peerLevel is not specified, it will default to the orgUnitLevel + 1.
+peerLevel | (optional) The organisation unit level for the peers to compare with each other. For example, if facilities to be compared with each other are at level 6, then this value should be 6. If a peerLevel is not specified, it will default to the orgUnitLevel + 1.
 
 These fields are read by dashcalc from a JSON configuration file of the following form ("peerLevel" is optional):
 
