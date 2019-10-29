@@ -45,7 +45,7 @@ peerLevel | (optional) The organisation unit level for the peers to compare with
 count | (optional) The number of sequential past months (1 or more) for which to generate data. If not specified, defaults to 1 (the most recently-ended month.)
 maxGetMonths | (optional) The maximum number of months that will be included in a single GET request for an indicator values. If not specified, all months (count + 2) will be included in the GET request. This can be used to avoid Gateway timeout errors by requesting fewer months, which will take less time per request.
 
-These fields are read by dashcalc from a JSON configuration file of the following form ("peerLevel" and "count" are optional):
+These fields are read by dashcalc from a JSON configuration file of the following form ("peerLevel", "count", and "maxGetMonths" are optional):
 
 ```json
 {
@@ -55,7 +55,8 @@ These fields are read by dashcalc from a JSON configuration file of the followin
     "password": "district",
     "orgUnitLevel": 4,
     "peerLevel": 6,
-    "count": 6
+    "count": 6,
+    "maxGetMonths": 4
   }
 }
 ```
