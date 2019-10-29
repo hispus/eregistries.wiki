@@ -43,6 +43,7 @@ password | The DHIS2 password for dashcalc
 orgUnitLevel | The organisation unit level used for comparison of lower-level data. For example, if facilities are to be compared with other facilities in their district, and the DHIS2 organisation unit level for district is 4, then this value should be 4.
 peerLevel | (optional) The organisation unit level for the peers to compare with each other. For example, if facilities to be compared with each other are at level 6, then this value should be 6. If a peerLevel is not specified, it will default to the orgUnitLevel + 1.
 count | (optional) The number of sequential past months (1 or more) for which to generate data. If not specified, defaults to 1 (the most recently-ended month.)
+maxGetMonths | (optional) The maximum number of months that will be included in a single GET request for an indicator values. If not specified, all months (count + 2) will be included in the GET request. This can be used to avoid Gateway timeout errors by requesting fewer months, which will take less time per request.
 
 These fields are read by dashcalc from a JSON configuration file of the following form ("peerLevel" and "count" are optional):
 
